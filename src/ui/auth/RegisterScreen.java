@@ -3,6 +3,8 @@ package ui.auth;
 import javax.swing.*;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 
 public class RegisterScreen extends JFrame {
 
@@ -39,20 +41,21 @@ public class RegisterScreen extends JFrame {
         formPanel.setMaximumSize(new Dimension(300, 300));
 
         JTextField nameField = new JTextField();
-        nameField.setBorder(BorderFactory.createTitledBorder("Full Name"));
+        nameField.setBorder(BorderFactory.createTitledBorder(null, "Full Name", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        nameField.setFont(Theme.STANDARD_FONT);
+        UIUtils.styleTextField(nameField);
 
         JTextField emailField = new JTextField();
-        emailField.setBorder(BorderFactory.createTitledBorder("Email"));
+        emailField.setBorder(BorderFactory.createTitledBorder(null, "Email", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        emailField.setFont(Theme.STANDARD_FONT);
+        UIUtils.styleTextField(emailField);
         
         JPasswordField passwordField = new JPasswordField();
-        passwordField.setBorder(BorderFactory.createTitledBorder("Password"));
+        passwordField.setBorder(BorderFactory.createTitledBorder(null, "Password", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        passwordField.setFont(Theme.STANDARD_FONT);
+        UIUtils.styleTextField(passwordField);
 
-        JButton registerButton = new JButton("Register");
-        registerButton.setBackground(Theme.PRIMARY_COLOR);
-        registerButton.setForeground(Color.WHITE);
-        registerButton.setFont(Theme.HEADER_FONT);
-        registerButton.setFocusPainted(false);
-        registerButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        StyledButton registerButton = new StyledButton("Register");
 
         // Actions
         registerButton.addActionListener(e -> handleRegister(nameField.getText(), emailField.getText(), new String(passwordField.getPassword())));

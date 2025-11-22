@@ -3,6 +3,8 @@ package ui.auth;
 import javax.swing.*;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 
 public class AdminLoginScreen extends JFrame {
 
@@ -39,17 +41,16 @@ public class AdminLoginScreen extends JFrame {
         formPanel.setMaximumSize(new Dimension(300, 200));
 
         JTextField emailField = new JTextField();
-        emailField.setBorder(BorderFactory.createTitledBorder("Email"));
+        emailField.setBorder(BorderFactory.createTitledBorder(null, "Email", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        emailField.setFont(Theme.STANDARD_FONT);
+        UIUtils.styleTextField(emailField);
         
         JPasswordField passwordField = new JPasswordField();
-        passwordField.setBorder(BorderFactory.createTitledBorder("Password"));
+        passwordField.setBorder(BorderFactory.createTitledBorder(null, "Password", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        passwordField.setFont(Theme.STANDARD_FONT);
+        UIUtils.styleTextField(passwordField);
 
-        JButton loginButton = new JButton("Login as Admin");
-        loginButton.setBackground(Theme.ACCENT_COLOR);
-        loginButton.setForeground(Color.WHITE);
-        loginButton.setFont(Theme.HEADER_FONT);
-        loginButton.setFocusPainted(false);
-        loginButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        StyledButton loginButton = new StyledButton("Login as Admin", Theme.ACCENT_COLOR);
 
         // Actions
         loginButton.addActionListener(e -> handleLogin(emailField.getText(), new String(passwordField.getPassword())));

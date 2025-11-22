@@ -1,6 +1,8 @@
 package ui.admin;
 
 import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import ui.common.Theme;
 import models.User;
 
@@ -18,12 +20,35 @@ public class AdminDashboard extends JFrame {
     }
 
     private void initUI() {
-        JTabbedPane tabbedPane = new JTabbedPane();
-        tabbedPane.setFont(Theme.HEADER_FONT);
+        setLayout(new BorderLayout());
 
-        tabbedPane.addTab("Manage Users", new ui.admin.UserManagementScreen());
-        tabbedPane.addTab("View Suggestions", new ui.admin.SuggestionsScreen());
+        // Content Panel (CardLayout)
+        JPanel contentPanel = new JPanel(new CardLayout());
+        contentPanel.setBackground(Theme.BG_COLOR);
 
-        add(tabbedPane);
+        // Screens
+        contentPanel.add(new ui.admin.AdminHomePanel(), "Home");
+        contentPanel.add(new ui.admin.UserManagementScreen(), "Users");
+        contentPanel.add(new ui.admin.SuggestionsScreen(), "Suggestions");
+
+        // Sidebar
+        ui.common.Sidebar sidebar = new ui.common.Sidebar("Admin Panel", this::logout);
+        
+        sidebar.addMenuButton("Dashboard", () -> showCard(contentPanel, "Home"));
+        sidebar.addMenuButton("Manage Users", () -> showCard(contentPanel, "Users"));
+        sidebar.addMenuButton("View Suggestions", () -> showCard(contentPanel, "Suggestions"));
+
+        add(sidebar, BorderLayout.WEST);
+        add(contentPanel, BorderLayout.CENTER);
+    }
+
+    private void showCard(JPanel panel, String name) {
+        CardLayout cl = (CardLayout) panel.getLayout();
+        cl.show(panel, name);
+    }
+
+    private void logout() {
+        new ui.auth.LoginScreen().setVisible(true);
+        this.dispose();
     }
 }

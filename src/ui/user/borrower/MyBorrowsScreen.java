@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 import models.User;
 
 public class MyBorrowsScreen extends JPanel {
@@ -27,17 +29,17 @@ public class MyBorrowsScreen extends JPanel {
         String[] columns = {"Book", "Lender", "Status"};
         tableModel = new DefaultTableModel(columns, 0);
         JTable table = new JTable(tableModel);
-        table.setFont(Theme.STANDARD_FONT);
-        table.setRowHeight(25);
+        UIUtils.styleTable(table);
         
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.getViewport().setBackground(Theme.BG_COLOR);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
 
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actionPanel.setBackground(Theme.BG_COLOR);
         
-        JButton returnButton = new JButton("Return Book");
-        returnButton.setBackground(Theme.ACCENT_COLOR);
-        returnButton.setForeground(Color.WHITE);
+        StyledButton returnButton = new StyledButton("Return Book", Theme.ACCENT_COLOR);
         returnButton.addActionListener(e -> returnBook(table));
         
         actionPanel.add(returnButton);

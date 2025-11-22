@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 import models.User;
 
 public class IncomingRequestsScreen extends JPanel {
@@ -27,22 +29,20 @@ public class IncomingRequestsScreen extends JPanel {
         String[] columns = {"Book", "Borrower", "Date", "Status"};
         tableModel = new DefaultTableModel(columns, 0);
         JTable table = new JTable(tableModel);
-        table.setFont(Theme.STANDARD_FONT);
-        table.setRowHeight(25);
+        UIUtils.styleTable(table);
         
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.getViewport().setBackground(Theme.BG_COLOR);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
 
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actionPanel.setBackground(Theme.BG_COLOR);
         
-        JButton approveButton = new JButton("Approve");
-        approveButton.setBackground(Theme.PRIMARY_COLOR);
-        approveButton.setForeground(Color.WHITE);
+        StyledButton approveButton = new StyledButton("Approve", Theme.SUCCESS_COLOR);
         approveButton.addActionListener(e -> processRequest(table, true));
         
-        JButton rejectButton = new JButton("Reject");
-        rejectButton.setBackground(Theme.ERROR_COLOR);
-        rejectButton.setForeground(Color.WHITE);
+        StyledButton rejectButton = new StyledButton("Reject", Theme.ERROR_COLOR);
         rejectButton.addActionListener(e -> processRequest(table, false));
 
         actionPanel.add(approveButton);

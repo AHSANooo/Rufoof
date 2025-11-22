@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.UIUtils;
 import models.MockData;
 
 public class SuggestionsScreen extends JPanel {
@@ -24,10 +25,12 @@ public class SuggestionsScreen extends JPanel {
         String[] columns = {"User", "Suggestion"};
         tableModel = new DefaultTableModel(columns, 0);
         JTable table = new JTable(tableModel);
-        table.setFont(Theme.STANDARD_FONT);
-        table.setRowHeight(25);
+        UIUtils.styleTable(table);
         
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.getViewport().setBackground(Theme.BG_COLOR);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
 
         loadSuggestions();
     }

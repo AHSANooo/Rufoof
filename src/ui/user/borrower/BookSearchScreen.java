@@ -6,6 +6,8 @@ import java.awt.*;
 import java.util.List;
 import java.util.stream.Collectors;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 import models.Book;
 import models.MockData;
 import models.User;
@@ -31,9 +33,9 @@ public class BookSearchScreen extends JPanel {
         
         searchField = new JTextField();
         searchField.setFont(Theme.STANDARD_FONT);
-        JButton searchButton = new JButton("Search");
-        searchButton.setBackground(Theme.PRIMARY_COLOR);
-        searchButton.setForeground(Color.WHITE);
+        UIUtils.styleTextField(searchField);
+        
+        StyledButton searchButton = new StyledButton("Search");
         
         searchButton.addActionListener(e -> filterBooks());
         
@@ -53,20 +55,19 @@ public class BookSearchScreen extends JPanel {
         };
         
         bookTable = new JTable(tableModel);
-        bookTable.setFont(Theme.STANDARD_FONT);
-        bookTable.setRowHeight(25);
+        UIUtils.styleTable(bookTable);
         bookTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         JScrollPane scrollPane = new JScrollPane(bookTable);
+        scrollPane.getViewport().setBackground(Theme.BG_COLOR);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
         add(scrollPane, BorderLayout.CENTER);
 
         // Actions
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actionPanel.setBackground(Theme.BG_COLOR);
         
-        JButton requestButton = new JButton("Request Loan");
-        requestButton.setBackground(Theme.ACCENT_COLOR);
-        requestButton.setForeground(Color.WHITE);
+        StyledButton requestButton = new StyledButton("Request Loan", Theme.ACCENT_COLOR);
         requestButton.addActionListener(e -> requestLoan());
         
         actionPanel.add(requestButton);

@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
+import ui.common.UIUtils;
 import models.User;
 import models.MockData;
 
@@ -25,17 +27,17 @@ public class UserManagementScreen extends JPanel {
         String[] columns = {"Name", "Email", "Role"};
         tableModel = new DefaultTableModel(columns, 0);
         JTable table = new JTable(tableModel);
-        table.setFont(Theme.STANDARD_FONT);
-        table.setRowHeight(25);
+        UIUtils.styleTable(table);
         
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.getViewport().setBackground(Theme.BG_COLOR);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        add(scrollPane, BorderLayout.CENTER);
 
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actionPanel.setBackground(Theme.BG_COLOR);
         
-        JButton removeButton = new JButton("Remove User");
-        removeButton.setBackground(Theme.ERROR_COLOR);
-        removeButton.setForeground(Color.WHITE);
+        StyledButton removeButton = new StyledButton("Remove User", Theme.ERROR_COLOR);
         removeButton.addActionListener(e -> removeUser(table));
         
         actionPanel.add(removeButton);

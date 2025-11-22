@@ -2,6 +2,7 @@ package ui.user.general;
 
 import javax.swing.*;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import ui.common.Theme;
 import models.User;
 
@@ -19,30 +20,39 @@ public class UserDashboard extends JFrame {
     }
 
     private void initUI() {
-        JTabbedPane tabbedPane = new JTabbedPane();
-        tabbedPane.setFont(Theme.HEADER_FONT);
+        setLayout(new BorderLayout());
 
-        // Borrower Tabs
-        JPanel borrowerPanel = new JPanel(new BorderLayout());
-        JTabbedPane borrowerTabs = new JTabbedPane();
-        borrowerTabs.addTab("Search Books", new ui.user.borrower.BookSearchScreen(user));
-        borrowerTabs.addTab("My Borrows", new ui.user.borrower.MyBorrowsScreen(user));
-        borrowerPanel.add(borrowerTabs, BorderLayout.CENTER);
+        // Content Panel (CardLayout)
+        JPanel contentPanel = new JPanel(new CardLayout());
+        contentPanel.setBackground(Theme.BG_COLOR);
 
-        // Lender Tabs
-        JPanel lenderPanel = new JPanel(new BorderLayout());
-        JTabbedPane lenderTabs = new JTabbedPane();
-        lenderTabs.addTab("My Library", new ui.user.lender.MyLibraryScreen(user));
-        lenderTabs.addTab("Incoming Requests", new ui.user.lender.IncomingRequestsScreen(user));
-        lenderPanel.add(lenderTabs, BorderLayout.CENTER);
+        // Screens
+        contentPanel.add(new ui.user.borrower.BookSearchScreen(user), "Search");
+        contentPanel.add(new ui.user.borrower.MyBorrowsScreen(user), "MyBorrows");
+        contentPanel.add(new ui.user.lender.MyLibraryScreen(user), "MyLibrary");
+        contentPanel.add(new ui.user.lender.IncomingRequestsScreen(user), "Requests");
+        contentPanel.add(new ui.user.general.UserProfileScreen(user), "Profile");
 
-        // Profile Tab
-        JPanel profilePanel = new ui.user.general.UserProfileScreen(user);
+        // Sidebar
+        ui.common.Sidebar sidebar = new ui.common.Sidebar("Rufoof", this::logout);
+        
+        sidebar.addMenuButton("Search Books", () -> showCard(contentPanel, "Search"));
+        sidebar.addMenuButton("My Borrows", () -> showCard(contentPanel, "MyBorrows"));
+        sidebar.addMenuButton("My Library", () -> showCard(contentPanel, "MyLibrary"));
+        sidebar.addMenuButton("Incoming Requests", () -> showCard(contentPanel, "Requests"));
+        sidebar.addMenuButton("Profile", () -> showCard(contentPanel, "Profile"));
 
-        tabbedPane.addTab("Borrow", borrowerPanel);
-        tabbedPane.addTab("Lend", lenderPanel);
-        tabbedPane.addTab("Profile", profilePanel);
+        add(sidebar, BorderLayout.WEST);
+        add(contentPanel, BorderLayout.CENTER);
+    }
 
-        add(tabbedPane);
+    private void showCard(JPanel panel, String name) {
+        CardLayout cl = (CardLayout) panel.getLayout();
+        cl.show(panel, name);
+    }
+
+    private void logout() {
+        new ui.auth.LoginScreen().setVisible(true);
+        this.dispose();
     }
 }

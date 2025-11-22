@@ -3,6 +3,7 @@ package ui.user.general;
 import javax.swing.*;
 import java.awt.*;
 import ui.common.Theme;
+import ui.common.StyledButton;
 import models.User;
 
 public class UserProfileScreen extends JPanel {
@@ -25,9 +26,7 @@ public class UserProfileScreen extends JPanel {
         add(emailLabel);
         add(Box.createVerticalStrut(30));
 
-        JButton suggestButton = new JButton("Suggest a Feature");
-        suggestButton.setBackground(Theme.ACCENT_COLOR);
-        suggestButton.setForeground(Color.WHITE);
+        StyledButton suggestButton = new StyledButton("Suggest a Feature", Theme.ACCENT_COLOR);
         suggestButton.addActionListener(e -> showSuggestDialog());
         
         add(suggestButton);
