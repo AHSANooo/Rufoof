@@ -5,6 +5,8 @@ import java.awt.*;
 import ui.common.Theme;
 import ui.common.StyledButton;
 import ui.common.UIUtils;
+import ui.common.HintTextField;
+import ui.common.HintPasswordField;
 
 public class RegisterScreen extends JFrame {
 
@@ -40,20 +42,14 @@ public class RegisterScreen extends JFrame {
         formPanel.setBackground(Theme.BG_COLOR);
         formPanel.setMaximumSize(new Dimension(300, 300));
 
-        JTextField nameField = new JTextField();
-        nameField.setBorder(BorderFactory.createTitledBorder(null, "Full Name", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        HintTextField nameField = new HintTextField("Full Name");
         nameField.setFont(Theme.STANDARD_FONT);
-        UIUtils.styleTextField(nameField);
 
-        JTextField emailField = new JTextField();
-        emailField.setBorder(BorderFactory.createTitledBorder(null, "Email", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        HintTextField emailField = new HintTextField("Email");
         emailField.setFont(Theme.STANDARD_FONT);
-        UIUtils.styleTextField(emailField);
         
-        JPasswordField passwordField = new JPasswordField();
-        passwordField.setBorder(BorderFactory.createTitledBorder(null, "Password", 0, 0, Theme.STANDARD_FONT, Theme.TEXT_COLOR));
+        HintPasswordField passwordField = new HintPasswordField("Password");
         passwordField.setFont(Theme.STANDARD_FONT);
-        UIUtils.styleTextField(passwordField);
 
         StyledButton registerButton = new StyledButton("Register");
 
@@ -61,9 +57,11 @@ public class RegisterScreen extends JFrame {
         registerButton.addActionListener(e -> handleRegister(nameField.getText(), emailField.getText(), new String(passwordField.getPassword())));
 
         formPanel.add(nameField);
+        formPanel.add(Box.createVerticalStrut(15));
         formPanel.add(emailField);
+        formPanel.add(Box.createVerticalStrut(15));
         formPanel.add(passwordField);
-        formPanel.add(Box.createVerticalStrut(10));
+        formPanel.add(Box.createVerticalStrut(25));
         formPanel.add(registerButton);
 
         // Footer Links
