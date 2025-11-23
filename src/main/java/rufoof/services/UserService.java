@@ -85,4 +85,25 @@ public class UserService {
         Optional<User> ou = userRepo.findByEmail(email);
         return ou.orElseGet(() -> register(name, email, plainPassword));
     }
+    // java
+    public boolean isAdmin(User user) {
+        if (user == null) return false;
+        User.Role role = user.getRole();
+        if (role != null) {
+            return role == User.Role.ADMIN;
+        }
+        if (user.getId() != null) {
+            return isAdmin(user.getId());
+        }
+        return false;
+    }
+
+    public boolean isAdmin(Long userId) {
+        if (userId == null) return false;
+        return userRepo.findById(userId)
+                .map(u -> u.getRole() == User.Role.ADMIN)
+                .orElse(false);
+    }
+
+
 }

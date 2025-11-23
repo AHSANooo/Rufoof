@@ -15,6 +15,7 @@ import java.util.Optional;
 /**
  * BookService: create, search, logical remove, list by owner
  */
+
 @Service
 @Transactional
 public class BookService {
@@ -44,4 +45,21 @@ public class BookService {
             System.out.println("Book " + bookId + " removed by " + actorUserId + ": " + reason);
         });
     }
+
+    public List<Book> search(String q) {
+        String query = (q == null) ? "" : q.trim();
+        if (query.isEmpty()) {
+            return bookRepo.findAll();
+        }
+        return bookRepo.findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(query, query);
+    }
+
+    public Optional<Book> findByTitle(String title) {
+        return bookRepo.findByTitle(title);
+    }
+
+    public Book save(Book book) {
+        return bookRepo.save(book);
+    }
+
 }

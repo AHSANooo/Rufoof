@@ -47,4 +47,6 @@ public class User {
         this.ratingCount++;
         this.rating = total / this.ratingCount;
     }
+
+
 }
