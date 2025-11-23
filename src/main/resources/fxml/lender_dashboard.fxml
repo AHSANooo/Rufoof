@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.rufoof.controllers.LenderDashboardController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Top Bar -->
+    <!-- Top Bar -->
+    <top>
+        <VBox style="-fx-background-color: #764ba2;">
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 15;">
+                <Button text="← Back" onAction="#handleBackToSelection"
+                        style="-fx-background-color: #5e3a7f; -fx-text-fill: white;
+                           -fx-padding: 6 12; -fx-background-radius: 5; -fx-font-size: 12px;"/>
+                <Label text="Lender Dashboard"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="welcomeLabel"
+                       style="-fx-font-size: 13px; -fx-text-fill: white;"/>
+                <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                           -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 12px;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content with ScrollPane -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="12" style="-fx-padding: 12;">
+
+                <!-- Statistics Cards -->
+                <HBox spacing="15" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="3" style="-fx-background-color: #3498db;
+                          -fx-background-radius: 8; -fx-padding: 15; -fx-pref-width: 180;">
+                        <Label text="Total Books" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="totalBooksLabel" text="0"
+                               style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="3" style="-fx-background-color: #2ecc71;
+                          -fx-background-radius: 8; -fx-padding: 15; -fx-pref-width: 180;">
+                        <Label text="Available" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="availableBooksLabel" text="0"
+                               style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="3" style="-fx-background-color: #f39c12;
+                          -fx-background-radius: 8; -fx-padding: 15; -fx-pref-width: 180;">
+                        <Label text="On Loan" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="onLoanBooksLabel" text="0"
+                               style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- My Books Section -->
+                <VBox style="-fx-background-color: white;
+                      -fx-background-radius: 5; -fx-padding: 12;">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 8 0;">
+                        <Label text="My Books" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="addBookButton" text="+ Add Book" onAction="#handleAddBook"
+                                style="-fx-background-color: #2ecc71; -fx-text-fill: white;
+                                       -fx-padding: 6 12; -fx-background-radius: 5; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <TableView fx:id="myBooksTable"
+                               style="-fx-font-size: 12px;"
+                               prefHeight="180"
+                               minHeight="180">
+                        <columns>
+                            <TableColumn fx:id="bookIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+                            <TableColumn fx:id="authorColumn" text="Author" prefWidth="150"/>
+                            <TableColumn fx:id="genreColumn" text="Genre" prefWidth="120"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                        <Button fx:id="editBookButton" text="✎ Edit" onAction="#handleEditBook"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+
+                        <Button fx:id="removeBookButton" text="🗑 Remove" onAction="#handleRemoveBook"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Loan Requests Section -->
+                <VBox style="-fx-background-color: white;
+                      -fx-background-radius: 5; -fx-padding: 12;">
+
+                    <Label text="Pending Loan Requests"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="loanRequestsTable"
+                               style="-fx-font-size: 12px;"
+                               prefHeight="150"
+                               minHeight="150">
+                        <columns>
+                            <TableColumn fx:id="loanIdColumn" text="Loan ID" prefWidth="70"/>
+                            <TableColumn fx:id="bookTitleColumn" text="Book Title" prefWidth="200"/>
+                            <TableColumn fx:id="borrowerColumn" text="Borrower" prefWidth="150"/>
+                            <TableColumn fx:id="requestDateColumn" text="Request Date" prefWidth="180"/>
+                            <TableColumn fx:id="loanStatusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                        <Button fx:id="approveRequestButton" text="✓ Approve" onAction="#handleApproveRequest"
+                                style="-fx-background-color: #2ecc71; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+
+                        <Button fx:id="rejectRequestButton" text="✗ Reject" onAction="#handleRejectRequest"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+
+                        <Button text="📋 View History" onAction="#handleViewLoanHistory"
+                                style="-fx-background-color: #9b59b6; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Pending Fines Section -->
+                <VBox style="-fx-background-color: white;
+                      -fx-background-radius: 5; -fx-padding: 12;">
+
+                    <Label text="Pending Fine Confirmations"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="pendingFinesTable"
+                               style="-fx-font-size: 12px;"
+                               prefHeight="150"
+                               minHeight="150">
+                        <columns>
+                            <TableColumn fx:id="fineIdColumn" text="Fine ID" prefWidth="60"/>
+                            <TableColumn fx:id="fineBorrowerColumn" text="Borrower" prefWidth="150"/>
+                            <TableColumn fx:id="fineBookColumn" text="Book" prefWidth="180"/>
+                            <TableColumn fx:id="fineAmountColumn" text="Amount (Rs.)" prefWidth="100"/>
+                            <TableColumn fx:id="fineReasonColumn" text="Reason" prefWidth="210"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                        <Button fx:id="confirmFineButton" text="✓ Confirm Payment" onAction="#handleConfirmFine"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Renewal Requests Section -->
+                <VBox style="-fx-background-color: white;
+      -fx-background-radius: 5; -fx-padding: 12;">
+
+                    <Label text="Loan Renewal Requests"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="renewalRequestsTable"
+                               style="-fx-font-size: 12px;"
+                               prefHeight="130"
+                               minHeight="130">
+                        <columns>
+                            <TableColumn fx:id="renewalNotifIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="renewalBorrowerColumn" text="Borrower" prefWidth="150"/>
+                            <TableColumn fx:id="renewalMessageColumn" text="Request Details" prefWidth="500"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                        <Button fx:id="approveRenewalButton" text="✓ Approve Extension" onAction="#handleApproveRenewal"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+
+                        <Button fx:id="rejectRenewalButton" text="✗ Reject" onAction="#handleRejectRenewal"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                       -fx-padding: 6 15; -fx-background-radius: 5; -fx-font-size: 11px;"/>
+                    </HBox>
+                </VBox>
+
+
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Status Bar -->
+    <bottom>
+        <HBox style="-fx-background-color: #34495e; -fx-padding: 8;" alignment="CENTER">
+            <Label text="© 2025 Rufoof - Lender Portal"
+                   style="-fx-text-fill: white; -fx-font-size: 10px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

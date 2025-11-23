@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.rufoof.controllers.LoginController"
+      alignment="CENTER"
+      spacing="20"
+      style="-fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);">
+
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="5">
+        <Label text="Rufoof" style="-fx-font-size: 42px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Decentralized Library Management System"
+               style="-fx-font-size: 14px; -fx-text-fill: white; -fx-opacity: 0.9;"/>
+    </VBox>
+
+    <!-- Login Form -->
+    <VBox spacing="15" alignment="CENTER" maxWidth="350"
+          style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 30;">
+
+        <Label text="Welcome Back" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label text="Please login to your account" style="-fx-font-size: 12px; -fx-text-fill: gray;"/>
+
+        <VBox spacing="5">
+            <Label text="Username" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="usernameField" promptText="Enter your username"
+                       style="-fx-padding: 10; -fx-background-radius: 5;"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Password" style="-fx-font-weight: bold;"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"
+                           style="-fx-padding: 10; -fx-background-radius: 5;"/>
+        </VBox>
+
+        <Button fx:id="loginButton" text="Login" onAction="#handleLogin"
+                maxWidth="Infinity"
+                style="-fx-background-color: #667eea; -fx-text-fill: white;
+                       -fx-font-size: 14px; -fx-font-weight: bold;
+                       -fx-padding: 12; -fx-background-radius: 5;"/>
+
+        <Separator/>
+
+        <Label text="Don't have an account?" style="-fx-font-size: 12px;"/>
+
+        <Button fx:id="registerButton" text="Create New Account" onAction="#handleRegister"
+                maxWidth="Infinity"
+                style="-fx-background-color: #764ba2; -fx-text-fill: white;
+                       -fx-font-size: 14px; -fx-font-weight: bold;
+                       -fx-padding: 12; -fx-background-radius: 5;"/>
+    </VBox>
+
+    <!-- Footer -->
+    <Label text="© 2025 Rufoof. All rights reserved."
+           style="-fx-font-size: 11px; -fx-text-fill: white; -fx-opacity: 0.7;"/>
+
+</VBox>

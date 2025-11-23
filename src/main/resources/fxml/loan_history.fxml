@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.rufoof.controllers.LoanHistoryController"
+      spacing="15"
+      style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 5;">
+
+        <Label fx:id="titleLabel" text="Loan History"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Filter by Status:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="filterComboBox" prefWidth="150"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="View Details" onAction="#handleViewDetails"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white;
+                           -fx-padding: 6 15; -fx-background-radius: 5;"/>
+        </HBox>
+
+        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="loanIdColumn" text="Loan ID" prefWidth="70"/>
+                <TableColumn fx:id="bookTitleColumn" text="Book Title" prefWidth="180"/>
+                <TableColumn fx:id="borrowerColumn" text="Borrower" prefWidth="120"/>
+                <TableColumn fx:id="lenderColumn" text="Lender" prefWidth="120"/>
+                <TableColumn fx:id="loanDateColumn" text="Loan Date" prefWidth="100"/>
+                <TableColumn fx:id="dueDateColumn" text="Due Date" prefWidth="100"/>
+                <TableColumn fx:id="returnDateColumn" text="Return Date" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+            <Button text="View Details" onAction="#handleViewDetails"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white;
+                   -fx-padding: 6 15; -fx-background-radius: 5;"/>
+
+            <Button fx:id="demandBookBackButton" text="⚠️ Demand Book Back" onAction="#handleDemandBookBack"
+                    style="-fx-background-color: #e67e22; -fx-text-fill: white;
+                   -fx-padding: 6 15; -fx-background-radius: 5; -fx-margin: 0 0 0 10;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="closeButton" text="Close" onAction="#handleClose"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                   -fx-padding: 8 30; -fx-background-radius: 5;"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
