@@ -1,6 +1,6 @@
 // PATH: src/main/java/repositories/BookRepository.java
-package repositories;
-import entities.Book;
+package rufoof.repositories;
+import rufoof.entities.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 public interface BookRepository extends JpaRepository<Book, Long> {

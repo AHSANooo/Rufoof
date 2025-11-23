@@ -1,7 +1,7 @@
 // PATH: src/main/java/services/FineService.java
-package services;
+package rufoof.services;
 
-import entities.Loan;
+import rufoof.entities.Loan;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

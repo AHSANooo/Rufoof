@@ -1,5 +1,5 @@
 // PATH: src/main/java/entities/Book.java
-package entities;
+package rufoof.entities;
 
 import jakarta.persistence.*;
 import java.time.Instant;

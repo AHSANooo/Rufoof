@@ -1,9 +1,10 @@
 // PATH: src/main/java/app/Main.java
-package app;
+package rufoof.app;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
-import ui.UiAdapter;
+import rufoof.ui.UiAdapter;
+import rufoof.ServerApplication;
 
 /**
  * Alternatively you can run the console UI from here; for full Spring lifecycle run ServerApplication.

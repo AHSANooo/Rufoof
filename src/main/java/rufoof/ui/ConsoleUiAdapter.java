@@ -1,16 +1,16 @@
 // PATH: src/main/java/ui/ConsoleUiAdapter.java
-package ui;
+package rufoof.ui;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import services.UserService;
-import services.BookService;
-import services.LoanService;
-import services.FineService;
-import entities.User;
-import entities.Book;
-import entities.Loan;
-import util.DataSeeder;
+import rufoof.services.UserService;
+import rufoof.services.BookService;
+import rufoof.services.LoanService;
+import rufoof.services.FineService;
+import rufoof.entities.User;
+import rufoof.entities.Book;
+import rufoof.entities.Loan;
+import rufoof.util.DataSeeder;
 
 import java.util.Optional;
 import java.util.Scanner;

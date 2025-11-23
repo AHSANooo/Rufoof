@@ -1,5 +1,5 @@
 // PATH: src/main/java/entities/Loan.java
-package entities;
+package rufoof.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;

@@ -1,12 +1,12 @@
 // PATH: src/main/java/services/UserService.java
-package services;
+package rufoof.services;
 
-import entities.User;
-import entities.PasswordResetToken;
+import rufoof.entities.User;
+import rufoof.entities.PasswordResetToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import repositories.UserRepository;
-import repositories.PasswordResetTokenRepository;
+import rufoof.repositories.UserRepository;
+import rufoof.repositories.PasswordResetTokenRepository;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.bcrypt.BCrypt;

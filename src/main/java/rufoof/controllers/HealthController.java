@@ -1,5 +1,5 @@
 // PATH: src/main/java/controllers/HealthController.java
-package controllers;
+package rufoof.controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

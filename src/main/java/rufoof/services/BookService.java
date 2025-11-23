@@ -1,12 +1,12 @@
 // PATH: src/main/java/services/BookService.java
-package services;
+package rufoof.services;
 
-import entities.Book;
-import entities.User;
+import rufoof.entities.Book;
+import rufoof.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import repositories.BookRepository;
-import repositories.UserRepository;
+import rufoof.repositories.BookRepository;
+import rufoof.repositories.UserRepository;
 import jakarta.transaction.Transactional;
 
 import java.util.List;

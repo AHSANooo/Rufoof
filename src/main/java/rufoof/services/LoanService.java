@@ -1,14 +1,14 @@
 // PATH: src/main/java/services/LoanService.java
-package services;
+package rufoof.services;
 
-import entities.Loan;
-import entities.Book;
-import entities.User;
+import rufoof.entities.Loan;
+import rufoof.entities.Book;
+import rufoof.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import repositories.LoanRepository;
-import repositories.BookRepository;
-import repositories.UserRepository;
+import rufoof.repositories.LoanRepository;
+import rufoof.repositories.BookRepository;
+import rufoof.repositories.UserRepository;
 import jakarta.transaction.Transactional;
 
 import java.time.LocalDate;

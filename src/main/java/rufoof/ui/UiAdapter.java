@@ -1,5 +1,5 @@
 // PATH: src/main/java/ui/UiAdapter.java
-package ui;
+package rufoof.ui;
 
 /**
  * UI Adapter interface: pluggable UI surface.

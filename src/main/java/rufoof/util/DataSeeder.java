@@ -1,8 +1,8 @@
 // PATH: src/main/java/util/DataSeeder.java
-package util;
+package rufoof.util;
 
-import services.UserService;
-import services.BookService;
+import rufoof.services.UserService;
+import rufoof.services.BookService;
 
 /**
  * Simple seeder to create initial users/books for quick console testing.

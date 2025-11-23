@@ -1,6 +1,5 @@
 // PATH: src/main/java/app/ServerApplication.java
-package app;
-
+package rufoof;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.SpringApplication;
 
